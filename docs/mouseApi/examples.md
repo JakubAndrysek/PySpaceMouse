@@ -99,3 +99,13 @@
 ```py title="examples/10_custom_config_unity.py"
 --8 < --"examples/10_custom_config_unity.py"
 ```
+
+## 11. Read Latest
+
+- File: [11_read_latest.py](https://github.com/JakubAndrysek/PySpaceMouse/blob/master/examples/11_read_latest.py)
+- Summary: Reading from a slow loop or a background thread.
+- Run: `python examples/11_read_latest.py`
+
+```py title="examples/11_read_latest.py"
+--8 < --"examples/11_read_latest.py"
+```

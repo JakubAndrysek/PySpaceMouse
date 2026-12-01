@@ -145,6 +145,40 @@ with pyspacemouse.open() as device:
     print(state.t)
 ```
 
+### Slow Loops and Timeouts
+
+While moving, the device queues about 100 reports per second. `read()` takes one
+per call, so a slower loop falls behind and shows stale data. `read_latest()`
+drains the queue and returns the newest state:
+
+```python
+with pyspacemouse.open() as device:
+    while True:
+        state = device.read_latest()
+        do_slow_work(state)  # e.g. a 30 Hz control loop
+```
+
+Both methods take a `timeout` in seconds:
+
+- `None` (default): follow the `nonblocking` setting from `open()` (by default,
+  return immediately).
+- `0`: return immediately.
+- A positive number: wait up to that long for a report.
+
+A timeout lets a background thread wait for input without busy-waiting and still
+notice when it should stop:
+
+```python
+def reader(device, stop_event):
+    while not stop_event.is_set():
+        state = device.read_latest(timeout=0.05)
+        ...
+```
+
+`state.t` only changes when a report is processed. The same state object is
+updated in place on every call, so to detect new data, save `state.t` and
+compare against that rather than keeping the previous state.
+
 ### Axis Conventions
 
 For new code, opt into an axis convention by passing an enum value on device open:
@@ -172,7 +206,6 @@ mapping table. Custom
 
 ```python
 import pyspacemouse
-import time
 
 
 # Button callback
@@ -201,8 +234,7 @@ with pyspacemouse.open(
     dof_callbacks=dof_callbacks,
 ) as device:
     while True:
-        device.read()  # Triggers callbacks
-        time.sleep(0.001)  # NOTE: avoid larger sleeps, which can cause data to buffer
+        device.read_latest(timeout=0.05)  # Triggers callbacks for each report
 ```
 
 ### Custom Axis Mapping
@@ -254,6 +286,7 @@ See the [examples/](https://github.com/JakubAndrysek/PySpaceMouse/tree/master/ex
 | `08_buttons.py` | Button names and handling |
 | `09_invert_rotations.py` | Invert rotations |
 | `10_custom_config_unity.py` | A totally custom device config using the Unity axis convention |
+| `11_read_latest.py` | Slow loops and background threads with `read_latest()` and timeouts |
 
 ## Dependencies
 
