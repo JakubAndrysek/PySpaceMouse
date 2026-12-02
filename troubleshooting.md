@@ -176,4 +176,28 @@ RuntimeError: Failed to open device
 
 After these steps, your SpaceMouse should work correctly without permission errors.
 
+### SpaceMouse moves the desktop cursor
+
+Besides the raw HID interface pyspacemouse uses, the kernel creates an ordinary
+input device for the SpaceMouse. If udev classifies that device as a mouse, the
+desktop uses it to move the pointer. This depends on the model (it happens with
+the wired SpaceMouse Pro, for example). To check yours:
+
+```bash
+ls /dev/input/by-id/ | grep -i 3dconnexion
+```
+
+A name ending in `-event-mouse` means it is classified as a mouse. To make the
+desktop ignore it, add this rule to `/etc/udev/rules.d/50-spacemouse.rules`
+alongside the permission rules above, which pyspacemouse still needs. Use your
+device's IDs from `lsusb` (here the SpaceMouse Pro, `046d:c62b`):
+
+```udev
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c62b", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+```
+
+Then reload the rules (step 4 above) and reconnect the device. This only affects
+desktops that use libinput (GNOME, KDE, and most other current Linux desktops);
+pyspacemouse reads the device through `/dev/hidraw*` and keeps working.
+
 <hr>
