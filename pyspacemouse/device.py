@@ -12,6 +12,7 @@ Supports context manager protocol for safe resource cleanup:
 
 from __future__ import annotations
 
+import math
 import timeit
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
@@ -35,8 +36,8 @@ def _to_int16(y1: int, y2: int) -> int:
 
 
 def _check_timeout(timeout: Optional[float]) -> None:
-    if timeout is not None and timeout < 0:
-        raise ValueError("timeout must be None, 0, or a positive number of seconds")
+    if timeout is not None and (not math.isfinite(timeout) or timeout < 0):
+        raise ValueError("timeout must be None, 0, or a positive finite number of seconds")
 
 
 class SpaceMouseDevice:
@@ -232,7 +233,7 @@ class SpaceMouseDevice:
             device is disconnected or no report arrived.
 
         Raises:
-            ValueError: If ``timeout`` is negative.
+            ValueError: If ``timeout`` is negative or not finite.
         """
         _check_timeout(timeout)
         if not self.connected:
@@ -264,8 +265,8 @@ class SpaceMouseDevice:
             device is disconnected or no report arrived.
 
         Raises:
-            ValueError: If ``timeout`` is negative or ``max_reports`` is less
-                than 1.
+            ValueError: If ``timeout`` is negative or not finite, or
+                ``max_reports`` is less than 1.
         """
         _check_timeout(timeout)
         if max_reports < 1:
@@ -278,8 +279,10 @@ class SpaceMouseDevice:
         while data and processed < max_reports:
             self._process(data)
             processed += 1
-            if processed < max_reports:
-                data = self._read_report(0)
+            # A callback may have closed the device while processing.
+            if processed >= max_reports or not self.connected:
+                break
+            data = self._read_report(0)
         return self._state
 
     def _read_report(self, timeout: Optional[float]) -> List[int]:
