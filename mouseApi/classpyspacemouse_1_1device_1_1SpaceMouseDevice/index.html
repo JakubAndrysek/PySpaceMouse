@@ -18,7 +18,7 @@
       
       
       <link rel="icon" href="../../assets/logo.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -26,10 +26,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1264,6 +1264,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#public-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Attributes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#public-functions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1304,6 +1315,34 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-attributes-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Attributes Documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Public Attributes Documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#variable-connected-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable connected [1/2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1386,10 +1425,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-connected" class="md-nav__link">
+  <a href="#function-connected-22" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function connected
+        function connected [2/2]
       
     </span>
   </a>
@@ -1801,6 +1840,21 @@
 <h1 id="class-pyspacemousedevicespacemousedevice">Class pyspacemouse::device::SpaceMouseDevice</h1>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespacepyspacemouse/"><strong>pyspacemouse</strong></a> <strong>&gt;</strong> <a href="../namespacepyspacemouse_1_1device/"><strong>device</strong></a> <strong>&gt;</strong> <a href="./"><strong>SpaceMouseDevice</strong></a></p>
 <p><a href="#detailed-description">More...</a></p>
+<h2 id="public-attributes">Public Attributes</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Type</th>
+<th style="text-align: left;">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"></td>
+<td style="text-align: left;"><a href="#variable-connected-12"><strong>connected</strong></a>  <br></td>
+</tr>
+</tbody>
+</table>
 <h2 id="public-functions">Public Functions</h2>
 <table>
 <thead>
@@ -1836,7 +1890,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#function-connected"><strong>connected</strong></a> (self self) <br></td>
+<td style="text-align: left;"><a href="#function-connected-22"><strong>connected</strong></a> (self self) <br></td>
 </tr>
 <tr>
 <td style="text-align: right;">str</td>
@@ -1902,64 +1956,64 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_button_callback"><strong>_button_callback</strong></a>  <br></td>
+<td style="text-align: right;">Optional[Callable[[<a href="../classpyspacemouse_1_1types_1_1SpaceMouseState/"><strong>SpaceMouseState</strong></a>, List[int]], None]]</td>
+<td style="text-align: left;"><a href="#variable-_button_callback"><strong>_button_callback</strong></a>   = <code>None</code><br></td>
+</tr>
+<tr>
+<td style="text-align: right;">Optional[Sequence[<a href="../classpyspacemouse_1_1callbacks_1_1ButtonCallback/"><strong>ButtonCallback</strong></a>]]</td>
+<td style="text-align: left;"><a href="#variable-_button_callbacks"><strong>_button_callbacks</strong></a>   = <code>None</code><br></td>
+</tr>
+<tr>
+<td style="text-align: right;">Optional[Callable[[<a href="../classpyspacemouse_1_1types_1_1SpaceMouseState/"><strong>SpaceMouseState</strong></a>], None]]</td>
+<td style="text-align: left;"><a href="#variable-_callback"><strong>_callback</strong></a>   = <code>None</code><br></td>
+</tr>
+<tr>
+<td style="text-align: right;">Optional[Any]</td>
+<td style="text-align: left;"><a href="#variable-_device"><strong>_device</strong></a>   = <code>None</code><br></td>
+</tr>
+<tr>
+<td style="text-align: right;">Optional[Callable[[<a href="../classpyspacemouse_1_1types_1_1SpaceMouseState/"><strong>SpaceMouseState</strong></a>], None]]</td>
+<td style="text-align: left;"><a href="#variable-_dof_callback"><strong>_dof_callback</strong></a>   = <code>None</code><br></td>
+</tr>
+<tr>
+<td style="text-align: right;">Optional[Sequence[<a href="../classpyspacemouse_1_1callbacks_1_1DofCallback/"><strong>DofCallback</strong></a>]]</td>
+<td style="text-align: left;"><a href="#variable-_dof_callbacks"><strong>_dof_callbacks</strong></a>   = <code>None</code><br></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_button_callbacks"><strong>_button_callbacks</strong></a>  <br></td>
+<td style="text-align: left;"><a href="#variable-_hid_info"><strong>_hid_info</strong></a>   = <code>hid\_info</code><br></td>
+</tr>
+<tr>
+<td style="text-align: right;"><a href="../classpyspacemouse_1_1types_1_1DeviceInfo/"><strong>DeviceInfo</strong></a></td>
+<td style="text-align: left;"><a href="#variable-_info"><strong>_info</strong></a>   = <code>[**info**](classpyspacemouse_1_1device_1_1SpaceMouseDevice.md#function-info)</code><br></td>
+</tr>
+<tr>
+<td style="text-align: right;">dict</td>
+<td style="text-align: left;"><a href="#variable-_last_axis_time"><strong>_last_axis_time</strong></a>   = <code>{axis: 0.0 for axis in AXIS\_NAMES}</code><br></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_callback"><strong>_callback</strong></a>  <br></td>
+<td style="text-align: left;"><a href="#variable-_nonblocking"><strong>_nonblocking</strong></a>   = <code>nonblocking</code><br></td>
+</tr>
+<tr>
+<td style="text-align: right;">str</td>
+<td style="text-align: left;"><a href="#variable-_product_name"><strong>_product_name</strong></a>   = <code>""</code><br></td>
+</tr>
+<tr>
+<td style="text-align: right;">str</td>
+<td style="text-align: left;"><a href="#variable-_serial_number"><strong>_serial_number</strong></a>   = <code>""</code><br></td>
 </tr>
 <tr>
 <td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_device"><strong>_device</strong></a>  <br></td>
+<td style="text-align: left;"><a href="#variable-_state"><strong>_state</strong></a>   = <code>[**SpaceMouseState**](classpyspacemouse_1_1types_1_1SpaceMouseState.md)(buttons=[**ButtonState**](classpyspacemouse_1_1types_1_1ButtonState.md)([0] \* len(info.button\_specs)))</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_dof_callback"><strong>_dof_callback</strong></a>  <br></td>
+<td style="text-align: right;">str</td>
+<td style="text-align: left;"><a href="#variable-_vendor_name"><strong>_vendor_name</strong></a>   = <code>""</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_dof_callbacks"><strong>_dof_callbacks</strong></a>  <br></td>
-</tr>
-<tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_hid_info"><strong>_hid_info</strong></a>  <br></td>
-</tr>
-<tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_info"><strong>_info</strong></a>  <br></td>
-</tr>
-<tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_last_axis_time"><strong>_last_axis_time</strong></a>  <br></td>
-</tr>
-<tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_nonblocking"><strong>_nonblocking</strong></a>  <br></td>
-</tr>
-<tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_product_name"><strong>_product_name</strong></a>  <br></td>
-</tr>
-<tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_serial_number"><strong>_serial_number</strong></a>  <br></td>
-</tr>
-<tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_state"><strong>_state</strong></a>  <br></td>
-</tr>
-<tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_vendor_name"><strong>_vendor_name</strong></a>  <br></td>
-</tr>
-<tr>
-<td style="text-align: right;"></td>
-<td style="text-align: left;"><a href="#variable-_version_number"><strong>_version_number</strong></a>  <br></td>
+<td style="text-align: right;">str</td>
+<td style="text-align: left;"><a href="#variable-_version_number"><strong>_version_number</strong></a>   = <code>""</code><br></td>
 </tr>
 </tbody>
 </table>
@@ -1983,6 +2037,11 @@
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description</h2>
+<h2 id="public-attributes-documentation">Public Attributes Documentation</h2>
+<h3 id="variable-connected-12">variable connected [1/2]</h3>
+<div class="highlight"><pre><span></span><code><span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">connected</span><span class="p">;</span>
+</code></pre></div>
+<hr>
 <h2 id="public-functions-documentation">Public Functions Documentation</h2>
 <h3 id="function-__enter__">function __enter__</h3>
 <div class="highlight"><pre><span></span><code><span class="n">SpaceMouseDevice</span> <span class="n">pyspacemouse</span><span class="p">::</span><span class="n">device</span><span class="p">::</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="fm">__enter__</span> <span class="p">(</span>
@@ -2040,7 +2099,7 @@
 </code></pre></div>
 <hr>
 
-<h3 id="function-connected">function connected</h3>
+<h3 id="function-connected-22">function connected [2/2]</h3>
 <div class="highlight"><pre><span></span><code><span class="nb">bool</span> <span class="n">pyspacemouse</span><span class="p">::</span><span class="n">device</span><span class="p">::</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">connected</span> <span class="p">(</span>
     <span class="bp">self</span> <span class="bp">self</span>
 <span class="p">)</span> 
@@ -2142,32 +2201,32 @@
 <hr>
 <h2 id="protected-attributes-documentation">Protected Attributes Documentation</h2>
 <h3 id="variable-_button_callback">variable _button_callback</h3>
-<div class="highlight"><pre><span></span><code><span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_button_callback</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="n">Optional</span><span class="p">[</span><span class="n">Callable</span><span class="p">[[</span><span class="n">SpaceMouseState</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span> <span class="kc">None</span><span class="p">]]</span> <span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_button_callback</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
 <h3 id="variable-_button_callbacks">variable _button_callbacks</h3>
-<div class="highlight"><pre><span></span><code><span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_button_callbacks</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">ButtonCallback</span><span class="p">]]</span> <span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_button_callbacks</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
 <h3 id="variable-_callback">variable _callback</h3>
-<div class="highlight"><pre><span></span><code><span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_callback</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="n">Optional</span><span class="p">[</span><span class="n">Callable</span><span class="p">[[</span><span class="n">SpaceMouseState</span><span class="p">],</span> <span class="kc">None</span><span class="p">]]</span> <span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_callback</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
 <h3 id="variable-_device">variable _device</h3>
-<div class="highlight"><pre><span></span><code><span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_device</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="n">Optional</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_device</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
 <h3 id="variable-_dof_callback">variable _dof_callback</h3>
-<div class="highlight"><pre><span></span><code><span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_dof_callback</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="n">Optional</span><span class="p">[</span><span class="n">Callable</span><span class="p">[[</span><span class="n">SpaceMouseState</span><span class="p">],</span> <span class="kc">None</span><span class="p">]]</span> <span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_dof_callback</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
 <h3 id="variable-_dof_callbacks">variable _dof_callbacks</h3>
-<div class="highlight"><pre><span></span><code><span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_dof_callbacks</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">DofCallback</span><span class="p">]]</span> <span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_dof_callbacks</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
@@ -2177,12 +2236,12 @@
 <hr>
 
 <h3 id="variable-_info">variable _info</h3>
-<div class="highlight"><pre><span></span><code><span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_info</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="n">DeviceInfo</span> <span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_info</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
 <h3 id="variable-_last_axis_time">variable _last_axis_time</h3>
-<div class="highlight"><pre><span></span><code><span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_last_axis_time</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">dict</span> <span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_last_axis_time</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
@@ -2192,12 +2251,12 @@
 <hr>
 
 <h3 id="variable-_product_name">variable _product_name</h3>
-<div class="highlight"><pre><span></span><code><span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_product_name</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">str</span> <span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_product_name</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
 <h3 id="variable-_serial_number">variable _serial_number</h3>
-<div class="highlight"><pre><span></span><code><span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_serial_number</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">str</span> <span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_serial_number</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
@@ -2207,12 +2266,12 @@
 <hr>
 
 <h3 id="variable-_vendor_name">variable _vendor_name</h3>
-<div class="highlight"><pre><span></span><code><span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_vendor_name</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">str</span> <span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_vendor_name</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
 <h3 id="variable-_version_number">variable _version_number</h3>
-<div class="highlight"><pre><span></span><code><span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_version_number</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">str</span> <span class="n">pyspacemouse</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">SpaceMouseDevice</span><span class="p">::</span><span class="n">_version_number</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 <h2 id="protected-functions-documentation">Protected Functions Documentation</h2>
@@ -2255,7 +2314,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="August 23, 2026 10:26:02 UTC">August 23, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 2, 2026 16:41:08 UTC">December 2, 2026</span>
   </span>
 
     
@@ -2355,10 +2414,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.top", "content.action.edit", "content.action.view", "navigation.tracking", "navigation.tabs", "navigation.expand"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.top", "content.action.edit", "content.action.view", "navigation.tracking", "navigation.tabs", "navigation.expand"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../js/open_in_new_tab.js"></script>
       
