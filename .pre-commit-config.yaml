@@ -5,7 +5,7 @@ repos:
       rev: v0.12.0
       hooks:
           - id: ruff-format
-          - id: ruff
+          - id: ruff-check
             args: [--fix]
 
     # Basic hygiene hooks
@@ -17,6 +17,3 @@ repos:
           - id: check-yaml
           - id: check-added-large-files
           - id: check-merge-conflict
-
-default_language_version:
-    python: python3.12

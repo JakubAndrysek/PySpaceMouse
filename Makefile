@@ -1,4 +1,7 @@
-.PHONY: package release test lint format build clean version publish
+.PHONY: all build package build-clean publish publish-test clean \
+	install-dev lint format format-check test test-cov run-demo \
+	pre-commit-install pre-commit-run install-doxygen fixRelativeLinkDocs \
+	docs-build docs-serve docs-deploy
 
 all: package
 
@@ -19,19 +22,6 @@ publish: build
 publish-test: build
 	hatch publish --repo test
 
-# Version management (using Hatch)
-version:
-	hatch version
-
-version-patch:
-	hatch version patch
-
-version-minor:
-	hatch version minor
-
-version-major:
-	hatch version major
-
 # Clean
 clean:
 	hatch clean
@@ -43,7 +33,7 @@ clean:
 
 # Development
 install-dev:
-	hatch run pip install --editable ".[dev]"
+	hatch run pip install --editable ".[dev,docs]"
 
 # Code Quality
 lint:
@@ -72,7 +62,6 @@ pre-commit-install:
 pre-commit-run:
 	pre-commit run --all-files
 
-
 # Documentation, using mkdocs and mkdoxy
 install-doxygen:
 	@command -v doxygen >/dev/null || (echo "Please install doxygen (apt/dnf/brew)" && exit 1)
@@ -82,7 +71,6 @@ fixRelativeLinkDocs:
 	sed  's/\.\/docs/\./g'  CONTRIBUTING.md > docs/CONTRIBUTING.md
 	sed  's/\.\/docs/\./g'  troubleshooting.md > docs/troubleshooting.md
 
-# Docs
 docs-build: install-doxygen fixRelativeLinkDocs
 	@echo "Building docs..."
 	hatch run dev:mkdocs build
