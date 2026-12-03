@@ -559,6 +559,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#releasing-a-new-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Releasing a new version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-to-write-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1566,6 +1577,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#releasing-a-new-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Releasing a new version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-to-write-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1786,6 +1808,21 @@ Closing<span class="w"> </span>device
     <span class="n">state</span> <span class="o">=</span> <span class="n">device</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 </code></pre></div>
 <p>See <a href="https://spacemouse.kubaandrysek.cz/mouseApi/#custom-device-configuration">Custom Device Configuration</a> for more details.</p>
+<h2 id="releasing-a-new-version">Releasing a new version</h2>
+<p>Versions come from <strong>git tags</strong>.
+Publishing from an untagged commit produces a development version such as <code>2.1.1.dev15</code></p>
+<p>To publish a new version:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># check everything is clean!</span>
+git<span class="w"> </span>checkout<span class="w"> </span>master
+git<span class="w"> </span>pull<span class="w"> </span>--ff-only<span class="w"> </span>origin<span class="w"> </span>master
+<span class="c1"># Create and push tag</span>
+git<span class="w"> </span>tag<span class="w"> </span>X.X.X
+git<span class="w"> </span>push<span class="w"> </span>--tags
+</code></pre></div>
+<p>Now you're ready to run the publish commands:
+</p><div class="highlight"><pre><span></span><code>make<span class="w"> </span>publish-test
+make<span class="w"> </span>publish
+</code></pre></div><p></p>
 <h2 id="how-to-write-documentation">How to write documentation</h2>
 <p>To install the required dependencies, run <code>make install-dev</code>, and please also install <code>doxygen</code> manually.</p>
 <p>Edit <code>README.md</code> only in the root folder. The documentation is automatically generated from <code>README.md</code> and <code>docs/</code> folder.
