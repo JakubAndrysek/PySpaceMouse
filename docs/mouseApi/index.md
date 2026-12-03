@@ -34,7 +34,12 @@ Each object has the following API, which functions exactly as the above API, but
 
     dev.open()          Opens the connection (this is always called by the module-level open command,
                         so you should not need to use it unless you have called close())
-    dev.read()          Return the state of the device as namedtuple [t,x,y,z,roll,pitch,yaw,button]
+    dev.read(timeout=None)
+                        Read at most one queued report and return the state [t,x,y,z,roll,pitch,yaw,button].
+                        timeout: None = use the open mode, 0 = don't wait, N = wait up to N seconds.
+    dev.read_latest(timeout=None, max_reports=1024)
+                        Drain queued reports (timeout applies to the first only) and return the
+                        newest state. Use this if your loop runs slower than ~100 Hz.
     dev.close()         Close this device
 
 There are also attributes:

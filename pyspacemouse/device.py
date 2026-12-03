@@ -12,6 +12,7 @@ Supports context manager protocol for safe resource cleanup:
 
 from __future__ import annotations
 
+import math
 import timeit
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
@@ -32,6 +33,11 @@ def _to_int16(y1: int, y2: int) -> int:
     if x >= 32768:
         x = -(65536 - x)
     return x
+
+
+def _check_timeout(timeout: Optional[float]) -> None:
+    if timeout is not None and (not math.isfinite(timeout) or timeout < 0):
+        raise ValueError("timeout must be None, 0, or a positive finite number of seconds")
 
 
 class SpaceMouseDevice:
@@ -208,19 +214,102 @@ class SpaceMouseDevice:
     # Reading and processing
     # -------------------------------------------------------------------------
 
-    def read(self) -> SpaceMouseState:
-        """Read and process data from the device.
+    def read(self, timeout: Optional[float] = None) -> SpaceMouseState:
+        """Read and process at most one report from the device.
+
+        While moving, the device queues roughly 100 reports per second, so a
+        loop that calls ``read()`` less often falls behind and returns stale
+        data. Use :meth:`read_latest` if your loop is slower than the device.
+
+        Args:
+            timeout: Wait limit in seconds. ``None`` (default) follows the
+                ``nonblocking`` setting the device was opened with: return
+                immediately if nonblocking, otherwise wait for a report. ``0``
+                returns immediately. A positive value waits up to that long,
+                rounded to whole milliseconds (minimum 1 ms).
 
         Returns:
-            The current state after processing any available data.
+            The current state. It is unchanged, including ``state.t``, if the
+            device is disconnected or no report arrived.
+
+        Raises:
+            ValueError: If ``timeout`` is negative or not finite.
         """
+        _check_timeout(timeout)
         if not self.connected:
             return self._state
 
-        data = self._device.read(self._info.bytes_to_read)
+        data = self._read_report(timeout)
         if data:
             self._process(data)
         return self._state
+
+    def read_latest(
+        self, timeout: Optional[float] = None, max_reports: int = 1024
+    ) -> SpaceMouseState:
+        """Read all queued reports, up to ``max_reports``, and return the newest state.
+
+        Unlike :meth:`read`, this keeps a slow loop current by consuming the
+        queue instead of one report per call. Callbacks fire for every report
+        processed.
+
+        Args:
+            timeout: Wait limit in seconds for the first report, with the same
+                meaning as in :meth:`read`. The remaining queued reports are
+                read without waiting.
+            max_reports: Maximum reports processed per call, so the call still
+                returns if reports arrive as fast as they are read.
+
+        Returns:
+            The current state. It is unchanged, including ``state.t``, if the
+            device is disconnected or no report arrived.
+
+        Raises:
+            ValueError: If ``timeout`` is negative or not finite, or
+                ``max_reports`` is less than 1.
+        """
+        _check_timeout(timeout)
+        if max_reports < 1:
+            raise ValueError("max_reports must be at least 1")
+        if not self.connected:
+            return self._state
+
+        data = self._read_report(timeout)
+        processed = 0
+        while data and processed < max_reports:
+            self._process(data)
+            processed += 1
+            # A callback may have closed the device while processing.
+            if processed >= max_reports or not self.connected:
+                break
+            data = self._read_report(0)
+        return self._state
+
+    def _read_report(self, timeout: Optional[float]) -> List[int]:
+        """Read one raw report, waiting as described in :meth:`read`.
+
+        Returns an empty list if no report arrived. ``timeout`` must already
+        be validated.
+        """
+        device = self._device
+        size = self._info.bytes_to_read
+
+        if timeout is None:
+            return device.read(size)
+        if timeout > 0:
+            # hidapi falls back to an untimed hid_read when timeout_ms <= 0,
+            # so clamp sub-millisecond timeouts to 1 ms.
+            return device.read(size, max(1, int(round(timeout * 1000))))
+
+        # timeout == 0. hidapi's untimed read follows the blocking mode, so a
+        # device opened as blocking has to be switched over for this one read.
+        if self._nonblocking:
+            return device.read(size)
+        device.set_nonblocking(1)
+        try:
+            return device.read(size)
+        finally:
+            device.set_nonblocking(0)
 
     def _process(self, data: bytes) -> None:
         """Process incoming HID data and update state."""
