@@ -168,8 +168,10 @@ Publishing from an untagged commit produces a development version such as `2.1.1
 To publish a new version:
 
 ```bash
-git status # check everything is clean!
-git checkout master # and you should be on master
+# check everything is clean!
+git checkout master
+git pull --ff-only origin master
+# Create and push tag
 git tag X.X.X
 git push --tags
 ```
