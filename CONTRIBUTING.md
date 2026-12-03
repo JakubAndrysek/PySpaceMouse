@@ -160,6 +160,28 @@ with pyspacemouse.open(device_spec=device_spec) as device:
 
 See [Custom Device Configuration](https://spacemouse.kubaandrysek.cz/mouseApi/#custom-device-configuration) for more details.
 
+## Releasing a new version
+
+Versions come from **git tags**.
+Publishing from an untagged commit produces a development version such as `2.1.1.dev15`
+
+To publish a new version:
+
+```bash
+# check everything is clean!
+git checkout master
+git pull --ff-only origin master
+# Create and push tag
+git tag X.X.X
+git push --tags
+```
+
+Now you're ready to run the publish commands:
+```bash
+make publish-test
+make publish
+```
+
 ## How to write documentation
 To install the required dependencies, run `make install-dev`, and please also install `doxygen` manually.
 
